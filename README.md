@@ -23,13 +23,13 @@ sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply the-technat
 
 ### Post Configuration (macOS only)
 
-Open Secretive and click through the setup wizard. The config it requires has already been added, so you can click "I Added it Manually". Create an SSH key in Secretive named "github" and choose "don't require authentication" for it. Copy the path to this key to the clipboard and then create a symlink for commit signing:
+Open Secretive and click through the setup wizard. The config it requires has already been added, so you can click "I Added it Manually". Create an SSH key in Secretive named "github" and choose "don't require authentication" for it. Copy the key to to the clipboard and paste it into the respective file for commit signing:
 
 ```console
-ln -sf /Users/technat/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/PublicKeys/79312d1e83eec6fad1cd7841358a3ce2453e3c9.pub ~/.ssh/ssh_signing.pub 
+echo "<key>" > ~/.ssh/ssh_signing.pub
 ```
 
-This is only required for signing git commits, every other tool will use the key from macOS's ssh-agent. The config for git commit signing is managed via dotfiles, but the key location is non-determinstic, hence this symlink. Don't forget to add the key as signing and authentication key in your Github account!
+This is only required for signing git commits, every other tool will use the key from macOS's ssh-agent. The config for git commit signing is managed via dotfiles, but the key itself can't be created in an automated way.Don't forget to add the key as signing and authentication key in your Github account!
 
 #### Java 
 
@@ -85,7 +85,7 @@ As notes previously already, on Darwin we also install `casks` for development-t
 
 ## IDE
 
-I'm using VSCodium as my primary IDE alongside NeoVim for some terminal-based editing. For my `darin`-systems homebrew takes care of installing these IDEs and configuration is part of my dotfiles.
+I'm using VSCodium as my primary IDE alongside NeoVim for some terminal-based editing. For my `darwin`-systems homebrew takes care of installing these IDEs and configuration is part of my dotfiles.
 
 For headless-`linux` there is no homebrew package for VSCodium since this is a desktop-application. In these cases I had great success with [code-server](https://github.com/coder/code-server) as a 1:1 replacement for VSCodium. It's config is also part of the dotfiles and it's installation is done by a script that is executed once in the beginning.
 
@@ -139,7 +139,7 @@ to `~/.gitcustom` and it's included without the need to commit something to the 
 
 ## Container Engine
 
-On `darwin` Homebrew installs [Orbstack](https://orbstack.dev) to use, on headless linux we don't touch this bit since it requires root privileges to install and on many devcontainers there's a docker daemon ready to use.  
+On `darwin` Homebrew installs [Orbstack](https://orbstack.dev) to use, on headless linux we don't touch this bit since it requires root privileges to install and on many devcontainers there's a docker daemon ready to use. Install any container engine you want to use there manually.
 
 ## Programming Langugages
 
@@ -158,10 +158,7 @@ There is no python version preinstalled using uv, install them when needed.
 
 ### Node
 
-We use nvm to manage node versions. It's installed and hooked up in zsh automatically.
-Any node version installed by homebrew is a transitive dependency not used directly.
-
-There should be no preinstalled node version installed via nvm, install them when needed.
+Node is installed and used by neovim and others. There's no nvm or so in place.
 
 ### Terraform
 
