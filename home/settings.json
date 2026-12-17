@@ -45,7 +45,6 @@
     "TODO",
     "QUESTION",
     "?",
-    "Q"
   ],
   "debug.breakpointsView.presentation": "tree",
   "terminal.integrated.initialHint": false,
@@ -68,5 +67,8 @@
   "workbench.sideBar.experimental.fontSize": 12,
   "workbench.experimental.fontSize": 12,
   "workbench.tabs.experimental.fontSize": 12,
-  "workbench.activityBar.experimental.fontSize": 14
+  "workbench.activityBar.experimental.fontSize": 14,
+  "docker.extension.dockerEngineAvailabilityPrompt": false,
+  "editor.scrollbar.horizontal": "hidden",
+  "editor.scrollbar.vertical": "hidden"
 }
